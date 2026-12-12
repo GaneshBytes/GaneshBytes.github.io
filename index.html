@@ -18,33 +18,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* engineering logbook · graph-paper ground · pen-blue reserved strictly for measured values */
-  --paper:#ECEDE7; --plate:#F8F9F5; --ink:#13171A;
-  --muted:#5A6066; --soft:#767C83; --rule:#D1D3CA; --grid:#DCDED5; --signal:#1C38A3;
+  /* committed dark · a live embedding field runs behind an engineering logbook · pen-blue reserved for measured values and live state */
+  --paper:#070B16; --plate:#0E1626; --ink:#E8ECF8;
+  --muted:#9AA4BE; --soft:#69748F; --rule:#1F2942; --grid:#121A30; --signal:#9DB0FF;
   --display:"Instrument Serif",Georgia,serif;
   --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0E1215; --plate:#151A1E; --ink:#E7E9E4; --muted:#98A0A8; --soft:#7C848C;
-    --rule:#252B31; --grid:#181D22; --signal:#9DB0FF; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#0E1215; --plate:#151A1E; --ink:#E7E9E4; --muted:#98A0A8; --soft:#7C848C;
-  --rule:#252B31; --grid:#181D22; --signal:#9DB0FF; color-scheme:dark;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+html{background:#070B16}
 body{
-  margin:0; background-color:var(--paper);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:30px 30px;
+  margin:0; background:transparent;
   color:var(--ink); font-family:var(--body); font-size:16.5px; line-height:1.62;
   -webkit-font-smoothing:antialiased;
 }
+/* the embedding field, fixed behind every section */
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-2}
+#veil{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(118% 76% at 80% 2%, rgba(7,11,22,0) 0%, rgba(7,11,22,.30) 36%, rgba(7,11,22,.72) 100%),
+    linear-gradient(180deg, rgba(7,11,22,.10) 0%, rgba(7,11,22,.56) 46%, rgba(7,11,22,.80) 100%)}
+@media (max-width:640px){#veil{background:linear-gradient(180deg, rgba(7,11,22,.32) 0%, rgba(7,11,22,.74) 44%, rgba(7,11,22,.9) 100%)}}
 h1,h2,h3,h4{margin:0;text-wrap:balance}
 p{margin:0}
 a{color:var(--signal);text-underline-offset:3px;text-decoration-thickness:1px}
@@ -77,31 +74,14 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,8.4vw,5.1rem)
 
 .lede{display:grid;grid-template-columns:auto 1fr;gap:0 30px;align-items:start}
 
-/* ---------- 3D embedding stage: a dark instrument screen inset into the logbook (single-theme by design) ---------- */
-.stage{position:relative;margin-top:34px;background:#0A0F1E;border:1px solid #1E2740;overflow:hidden;
-  min-height:470px;color:#E4E8F4;color-scheme:dark;
-  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 22px 50px -28px rgba(10,15,30,.55)}
-@media (min-width:1040px){.stage{margin-right:-78px}}
-#gl{display:block;width:100%;height:470px;touch-action:pan-y}
-@media (max-width:640px){.stage{min-height:420px}#gl{height:420px}}
-.scrim{position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,#0A0F1E 0%,rgba(10,15,30,.92) 24%,rgba(10,15,30,.55) 44%,rgba(10,15,30,0) 64%)}
-@media (max-width:640px){.scrim{background:linear-gradient(180deg,rgba(10,15,30,.15) 0%,rgba(10,15,30,.78) 52%,#0A0F1E 100%)}}
-.overlay{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;
-  gap:12px;padding:30px 34px;max-width:54%;pointer-events:none}
-@media (max-width:640px){.overlay{justify-content:flex-end;max-width:100%;padding:22px}}
-.overlay .cap{color:#7F8AA6}
-.overlay .bignum{color:#9DB0FF;font-size:clamp(3.6rem,10vw,6rem);text-shadow:0 0 34px rgba(110,140,255,.35)}
-.overlay p.body{font-size:.99rem;max-width:38ch;color:#C9D0E2}
-.overlay em{color:#FFFFFF;font-style:italic}
-.hud{position:absolute;top:14px;right:16px;display:flex;gap:16px;font-family:var(--mono);font-size:.63rem;
-  letter-spacing:.09em;text-transform:uppercase;color:#6E7894;pointer-events:none}
-.hud b{color:#9DB0FF;font-weight:500}
-.stagenote{position:absolute;right:16px;bottom:12px;font-family:var(--mono);font-size:.62rem;
-  letter-spacing:.07em;color:#5F6985;pointer-events:none;text-align:right;line-height:1.55}
-@media (max-width:640px){.hud{display:none}.stagenote{display:none}}
-.noweb{position:absolute;inset:0;display:none;align-items:center;justify-content:flex-end;
-  padding:30px;font-family:var(--mono);font-size:.7rem;color:#6E7894}
+/* ---------- hero glow + fixed HUD (content floats over the field) ---------- */
+header .bignum{text-shadow:0 0 42px rgba(120,150,255,.42)}
+.herolnote{margin-top:18px;font-family:var(--mono);font-size:.64rem;letter-spacing:.05em;color:var(--soft);max-width:50ch;line-height:1.7}
+.hud{position:fixed;top:16px;right:20px;z-index:3;display:flex;gap:18px;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--soft);pointer-events:none}
+.hud b{color:var(--signal);font-weight:500}
+@media (max-width:900px){.hud{display:none}}
 
 /* ---------- scroll reveal (visible by default; JS opts in) ---------- */
 .js .rv{opacity:0;transform:translateY(16px)}
@@ -125,7 +105,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,8.4vw,5.1rem)
 .kind{font-family:var(--mono);font-size:.71rem;color:var(--soft);margin-top:9px;line-height:1.6}
 .plate p.body{margin-top:17px;max-width:68ch}
 
-figure{margin:30px 0 0;background:var(--plate);border:1px solid var(--rule);padding:22px 20px 18px}
+figure{margin:30px 0 0;background:rgba(13,20,38,.72);border:1px solid var(--rule);padding:22px 20px 18px;border-radius:3px;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:0 20px 46px -30px rgba(0,0,0,.85)}
 @media (min-width:1040px){figure{margin-right:-78px}}
 figure svg{display:block;width:100%;height:auto;color:var(--ink)}
 figcaption{margin-top:15px;font-size:.87rem;color:var(--muted);max-width:70ch}
@@ -181,6 +161,9 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true"><span>points <b id="hud-n">0</b></span><span>k-NN <b id="hud-k">0</b></span><span>query <b id="hud-q">#0000</b></span></div>
 <div class="shell">
 
 <!-- ================= RAIL ================= -->
@@ -206,19 +189,15 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 
   <div class="rule"></div>
 
-  <div class="stage">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="scrim"></div>
-    <div class="noweb" id="noweb">embedding space &mdash; 3D view unavailable in this browser</div>
-    <div class="overlay">
+  <div class="lede">
+    <div class="bignum">87%</div>
+    <div>
       <p class="cap">The number that changed how I work</p>
-      <div class="bignum">87%</div>
       <p class="body">Share of end-to-end errors that came from <em>retrieval</em>, not generation, on a
       question-answering pipeline I had spent weeks tuning the prompts for. The harness told me every
       hour of that work had been aimed at the wrong component.</p>
+      <p class="herolnote">behind this page runs an illustrative embedding field &mdash; the query and its nearest neighbours light up in blue</p>
     </div>
-    <div class="hud"><span>points <b id="hud-n">0</b></span><span>k-NN <b id="hud-k">0</b></span><span>query <b id="hud-q">#0000</b></span></div>
-    <p class="stagenote">illustrative embedding neighbourhood<br>drag to rotate &middot; query re-sampled every few seconds</p>
   </div>
 
   <dl class="ticker">
@@ -571,21 +550,20 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
     paint();
   }
 
-  /* ---- hero: 3D embedding neighbourhood ---- */
-  (function embedding(){
-    var cv=$('gl'); if(!cv) return;
-    function fail(){ cv.style.display='none'; var nw=$('noweb'); if(nw) nw.style.display='flex'; }
-    if(typeof THREE==='undefined'){ fail(); return; }
+  /* ---- background: a live embedding field behind the whole page ---- */
+  (function field(){
+    var cv=$('bg'); if(!cv || typeof THREE==='undefined') return;  /* fallback: the html background stays dark */
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var renderer;
-    try{ renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false}); }catch(err){ fail(); return; }
+    try{ renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'low-power'}); }
+    catch(err){ return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-    renderer.setClearColor(0x0A0F1E,1);
+    renderer.setClearColor(0x070B16,1);
 
     var scene=new THREE.Scene();
-    scene.fog=new THREE.Fog(0x0A0F1E,8.5,24);
-    var camera=new THREE.PerspectiveCamera(44,1,0.1,100);
-    camera.position.set(0,0,12.2);
+    scene.fog=new THREE.FogExp2(0x070B16,0.055);
+    var camera=new THREE.PerspectiveCamera(50,1,0.1,120);
+    camera.position.set(0,0,13.6);
     var world=new THREE.Group(); scene.add(world);
 
     /* soft round sprite, drawn once: no external image */
@@ -595,113 +573,99 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
       r.addColorStop(0,'rgba(255,255,255,1)'); r.addColorStop(.22,'rgba(255,255,255,.85)');
       r.addColorStop(.5,'rgba(255,255,255,.22)'); r.addColorStop(1,'rgba(255,255,255,0)');
       g.fillStyle=r; g.fillRect(0,0,64,64);
-      var t=new THREE.CanvasTexture(c); return t;
+      return new THREE.CanvasTexture(c);
     }
     var dot=sprite();
 
-    /* clustered points: an illustrative embedding neighbourhood */
-    var CLUSTERS=10, PER=220, N=CLUSTERS*PER, i, c;
-    var pos=new Float32Array(N*3), col=new Float32Array(N*3), centres=[];
+    /* clustered points: an illustrative embedding field */
+    var small=Math.min(window.innerWidth,window.innerHeight)<740;
+    var CLUSTERS=12, PER=small?150:230, N=CLUSTERS*PER, i, c, centres=[];
     for(c=0;c<CLUSTERS;c++){
-      var th=Math.acos(2*((c+.5)/CLUSTERS)-1), ph=c*2.399963, r=3.9+Math.random()*1.5;
-      centres.push([r*Math.sin(th)*Math.cos(ph), r*Math.sin(th)*Math.sin(ph)*.8, r*Math.cos(th)]);
+      var th=Math.acos(2*((c+.5)/CLUSTERS)-1), ph=c*2.399963, r=4.4+Math.random()*2.3;
+      centres.push([r*Math.sin(th)*Math.cos(ph), r*Math.sin(th)*Math.sin(ph)*.82, r*Math.cos(th)]);
     }
-    function gauss(){ return (Math.random()+Math.random()+Math.random()-1.5)*1.15; }
-    for(i=0;i<N;i++){
-      c=Math.floor(i/PER);
-      pos[i*3]=centres[c][0]+gauss(); pos[i*3+1]=centres[c][1]+gauss(); pos[i*3+2]=centres[c][2]+gauss();
-    }
+    function gauss(){ return (Math.random()+Math.random()+Math.random()-1.5)*1.2; }
+    var pos=new Float32Array(N*3), col=new Float32Array(N*3);
+    for(i=0;i<N;i++){ c=Math.floor(i/PER);
+      pos[i*3]=centres[c][0]+gauss(); pos[i*3+1]=centres[c][1]+gauss(); pos[i*3+2]=centres[c][2]+gauss(); }
     var geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
     geo.setAttribute('color',new THREE.BufferAttribute(col,3));
-    var mat=new THREE.PointsMaterial({size:.2,map:dot,vertexColors:true,transparent:true,depthWrite:false,
-      blending:THREE.AdditiveBlending,sizeAttenuation:true,fog:true});
+    var mat=new THREE.PointsMaterial({size:.17,map:dot,vertexColors:true,transparent:true,depthWrite:false,
+      blending:THREE.AdditiveBlending,sizeAttenuation:true,fog:true,opacity:.85});
     world.add(new THREE.Points(geo,mat));
 
-    /* neighbour highlights drawn as a second, larger layer */
+    /* query highlight layers */
     var K=14;
     var nGeo=new THREE.BufferGeometry(), nPos=new Float32Array(K*3);
     nGeo.setAttribute('position',new THREE.BufferAttribute(nPos,3));
-    var nMat=new THREE.PointsMaterial({size:.5,map:dot,color:0x9DB0FF,transparent:true,depthWrite:false,
+    var nMat=new THREE.PointsMaterial({size:.46,map:dot,color:0x9DB0FF,transparent:true,depthWrite:false,
       blending:THREE.AdditiveBlending,sizeAttenuation:true,opacity:0});
     world.add(new THREE.Points(nGeo,nMat));
-
     var lGeo=new THREE.BufferGeometry(), lPos=new Float32Array(K*6);
     lGeo.setAttribute('position',new THREE.BufferAttribute(lPos,3));
-    var lMat=new THREE.LineBasicMaterial({color:0x8FA6FF,transparent:true,opacity:0,
-      blending:THREE.AdditiveBlending,depthWrite:false});
+    var lMat=new THREE.LineBasicMaterial({color:0x8CA6FF,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
     world.add(new THREE.LineSegments(lGeo,lMat));
-
     var qGeo=new THREE.BufferGeometry();
     qGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(3),3));
-    var qMat=new THREE.PointsMaterial({size:1.05,map:dot,color:0xFFFFFF,transparent:true,depthWrite:false,
+    var qMat=new THREE.PointsMaterial({size:1.0,map:dot,color:0xFFFFFF,transparent:true,depthWrite:false,
       blending:THREE.AdditiveBlending,sizeAttenuation:true,opacity:0});
     world.add(new THREE.Points(qGeo,qMat));
 
-    var base=new THREE.Color(0x4C5A85);
-    for(i=0;i<N;i++){
-      var f=.55+Math.random()*.45;
-      col[i*3]=base.r*f; col[i*3+1]=base.g*f; col[i*3+2]=base.b*f;
-    }
+    var base=new THREE.Color(0x45537F);
+    for(i=0;i<N;i++){ var f=.5+Math.random()*.5; col[i*3]=base.r*f; col[i*3+1]=base.g*f; col[i*3+2]=base.b*f; }
     geo.attributes.color.needsUpdate=true;
 
     var hudN=$('hud-n'), hudK=$('hud-k'), hudQ=$('hud-q');
     if(hudN) hudN.textContent=N.toLocaleString('en-GB');
     if(hudK) hudK.textContent=K;
 
-    var born=0;
+    var born=-2000;
     function pickQuery(now){
       var q=Math.floor(Math.random()*N), qx=pos[q*3],qy=pos[q*3+1],qz=pos[q*3+2], d=[], j;
       for(j=0;j<N;j++){ if(j===q) continue;
         var dx=pos[j*3]-qx,dy=pos[j*3+1]-qy,dz=pos[j*3+2]-qz; d.push([dx*dx+dy*dy+dz*dz,j]); }
       d.sort(function(a,b){return a[0]-b[0];});
       var qa=qGeo.attributes.position.array; qa[0]=qx; qa[1]=qy; qa[2]=qz; qGeo.attributes.position.needsUpdate=true;
-      for(j=0;j<K;j++){
-        var t=d[j][1];
+      for(j=0;j<K;j++){ var t=d[j][1];
         nPos[j*3]=pos[t*3]; nPos[j*3+1]=pos[t*3+1]; nPos[j*3+2]=pos[t*3+2];
         lPos[j*6]=qx; lPos[j*6+1]=qy; lPos[j*6+2]=qz;
-        lPos[j*6+3]=pos[t*3]; lPos[j*6+4]=pos[t*3+1]; lPos[j*6+5]=pos[t*3+2];
-      }
+        lPos[j*6+3]=pos[t*3]; lPos[j*6+4]=pos[t*3+1]; lPos[j*6+5]=pos[t*3+2]; }
       nGeo.attributes.position.needsUpdate=true; lGeo.attributes.position.needsUpdate=true;
       if(hudQ) hudQ.textContent='#'+String(q).padStart(4,'0');
       born=now||0;
     }
 
-    /* drag to rotate, gentle drift otherwise */
-    var tx=.5,ty=-.16,cx=.5,cy=-.16,drag=false,lx=0,ly=0;
-    cv.style.cursor='grab';
-    cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;cv.style.cursor='grabbing';try{cv.setPointerCapture(e.pointerId);}catch(x){}});
-    function up(){drag=false;cv.style.cursor='grab';}
-    cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-    cv.addEventListener('pointermove',function(e){ if(!drag) return;
-      tx+=(e.clientX-lx)*.0062; ty=Math.max(-.9,Math.min(.9,ty+(e.clientY-ly)*.005)); lx=e.clientX; ly=e.clientY; });
+    /* gentle parallax from pointer, slow auto-drift otherwise */
+    var ptrx=0, ptry=0, tx=.35, ty=-.12, cx=.35, cy=-.12;
+    window.addEventListener('pointermove',function(e){
+      ptrx=(e.clientX/window.innerWidth-.5)*.5;
+      ptry=(e.clientY/window.innerHeight-.5)*.32;
+    });
 
     function size(){
-      var w=cv.clientWidth||760, hh=cv.clientHeight||470;
+      var w=window.innerWidth, hh=window.innerHeight;
       renderer.setSize(w,hh,false); camera.aspect=w/hh; camera.updateProjectionMatrix();
-      world.position.x = (w/hh>1.25) ? 3.1 : 0.2;   /* sit the cloud to the right of the text on wide screens */
-      world.position.y = (w/hh>1.25) ? 0 : 1.2;
+      world.position.x = (w/hh>1.2) ? 2.6 : 0;      /* lean the field to the right of the hero text on wide screens */
     }
     window.addEventListener('resize',size);
 
-    var visible=true, last=0;
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:.01}).observe(cv);
-    }
+    var last=0;
     function frame(now){
       requestAnimationFrame(frame);
-      if(!visible) return;
-      if(!reduce && !drag) tx+=.0016;
-      cx+=(tx-cx)*.065; cy+=(ty-cy)*.065;
+      if(document.hidden) return;
+      if(!reduce) tx+=.0013;
+      cx+=((tx+ptrx)-cx)*.05; cy+=((ty+ptry)-cy)*.05;
       world.rotation.y=cx; world.rotation.x=cy;
-      if(!reduce && now-last>3400){ last=now; pickQuery(now); }
-      var age=Math.min(1,(now-born)/650);                       /* ease the highlight in */
-      var pulse=reduce?1:(1+Math.sin(now*.004)*.14);
-      nMat.opacity=.95*age; lMat.opacity=.55*age;
-      qMat.opacity=age; qMat.size=1.05*pulse;
+      if(!reduce && now-last>3600){ last=now; pickQuery(now); }
+      var age=Math.min(1,(now-born)/700);
+      var pulse=1+Math.sin(now*.0038)*.14;
+      nMat.opacity=.9*age; lMat.opacity=.5*age; qMat.opacity=age; qMat.size=1.0*pulse;
       renderer.render(scene,camera);
     }
-    size(); pickQuery(0); born=-1000; requestAnimationFrame(frame);
+    size(); pickQuery(0);
+    if(reduce){ nMat.opacity=.9; lMat.opacity=.5; qMat.opacity=1; renderer.render(scene,camera); }
+    else requestAnimationFrame(frame);
   })();
 
   /* ---- reveal on scroll ---- */
