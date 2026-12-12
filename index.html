@@ -65,6 +65,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .rail a.on{color:var(--signal);border-left:1px solid var(--signal)}
 .rail .gap{flex:1}
 .rail .foot{font-family:var(--mono);font-size:.64rem;color:var(--soft);line-height:1.7;padding-left:14px}
+@media (max-width:900px){.rail{display:none}}
 
 /* ---------- hero ---------- */
 header{padding:76px 0 0}
@@ -75,6 +76,37 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,8.4vw,5.1rem)
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 .lede{display:grid;grid-template-columns:auto 1fr;gap:0 30px;align-items:start}
+
+/* ---------- 3D embedding stage: a dark instrument screen inset into the logbook (single-theme by design) ---------- */
+.stage{position:relative;margin-top:34px;background:#0A0F1E;border:1px solid #1E2740;overflow:hidden;
+  min-height:470px;color:#E4E8F4;color-scheme:dark;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 22px 50px -28px rgba(10,15,30,.55)}
+@media (min-width:1040px){.stage{margin-right:-78px}}
+#gl{display:block;width:100%;height:470px;touch-action:pan-y}
+@media (max-width:640px){.stage{min-height:420px}#gl{height:420px}}
+.scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#0A0F1E 0%,rgba(10,15,30,.92) 24%,rgba(10,15,30,.55) 44%,rgba(10,15,30,0) 64%)}
+@media (max-width:640px){.scrim{background:linear-gradient(180deg,rgba(10,15,30,.15) 0%,rgba(10,15,30,.78) 52%,#0A0F1E 100%)}}
+.overlay{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;
+  gap:12px;padding:30px 34px;max-width:54%;pointer-events:none}
+@media (max-width:640px){.overlay{justify-content:flex-end;max-width:100%;padding:22px}}
+.overlay .cap{color:#7F8AA6}
+.overlay .bignum{color:#9DB0FF;font-size:clamp(3.6rem,10vw,6rem);text-shadow:0 0 34px rgba(110,140,255,.35)}
+.overlay p.body{font-size:.99rem;max-width:38ch;color:#C9D0E2}
+.overlay em{color:#FFFFFF;font-style:italic}
+.hud{position:absolute;top:14px;right:16px;display:flex;gap:16px;font-family:var(--mono);font-size:.63rem;
+  letter-spacing:.09em;text-transform:uppercase;color:#6E7894;pointer-events:none}
+.hud b{color:#9DB0FF;font-weight:500}
+.stagenote{position:absolute;right:16px;bottom:12px;font-family:var(--mono);font-size:.62rem;
+  letter-spacing:.07em;color:#5F6985;pointer-events:none;text-align:right;line-height:1.55}
+@media (max-width:640px){.hud{display:none}.stagenote{display:none}}
+.noweb{position:absolute;inset:0;display:none;align-items:center;justify-content:flex-end;
+  padding:30px;font-family:var(--mono);font-size:.7rem;color:#6E7894}
+
+/* ---------- scroll reveal (visible by default; JS opts in) ---------- */
+.js .rv{opacity:0;transform:translateY(16px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
 .bignum{font-family:var(--mono);font-weight:500;font-size:clamp(3.6rem,12vw,6rem);line-height:.84;color:var(--signal);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
 .cap{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
 .lede p.body{max-width:46ch;font-size:1.05rem}
@@ -86,8 +118,8 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,8.4vw,5.1rem)
 
 /* ---------- plates ---------- */
 .plate{margin-top:84px;scroll-margin-top:30px}
-.pnum{display:flex;align-items:center;gap:13px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.pnum b{color:var(--signal);font-weight:500}
+.pnum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 13px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.pnum b{color:var(--signal);font-weight:500;white-space:nowrap}
 .pnum i{flex:1;height:1px;background:var(--rule);font-style:normal}
 .plate h2{font-family:var(--display);font-weight:400;font-size:clamp(1.95rem,4.4vw,2.7rem);line-height:1.06;margin-top:13px}
 .kind{font-family:var(--mono);font-size:.71rem;color:var(--soft);margin-top:9px;line-height:1.6}
@@ -174,15 +206,19 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 
   <div class="rule"></div>
 
-  <div class="lede">
-    <div class="bignum">87%</div>
-    <div>
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="scrim"></div>
+    <div class="noweb" id="noweb">embedding space &mdash; 3D view unavailable in this browser</div>
+    <div class="overlay">
       <p class="cap">The number that changed how I work</p>
+      <div class="bignum">87%</div>
       <p class="body">Share of end-to-end errors that came from <em>retrieval</em>, not generation, on a
-      question-answering pipeline I had spent weeks tuning the prompts for. I built the harness to
-      settle an argument with myself. It told me every hour of that work had been aimed at the wrong
-      component.</p>
+      question-answering pipeline I had spent weeks tuning the prompts for. The harness told me every
+      hour of that work had been aimed at the wrong component.</p>
     </div>
+    <div class="hud"><span>points <b id="hud-n">0</b></span><span>k-NN <b id="hud-k">0</b></span><span>query <b id="hud-q">#0000</b></span></div>
+    <p class="stagenote">illustrative embedding neighbourhood<br>drag to rotate &middot; query re-sampled every few seconds</p>
   </div>
 
   <dl class="ticker">
@@ -194,7 +230,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 </header>
 
 <!-- ================= PLATE 01 ================= -->
-<section class="plate" id="p1">
+<section class="plate rv" id="p1">
   <p class="pnum"><b>Plate 01</b> FinanceBench retrieval pipeline <i></i></p>
   <h2>Measuring the whole chain, not the last link</h2>
   <p class="kind">Graded research project &middot; Python, BM25, dense retrieval, SEC filings</p>
@@ -265,7 +301,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 </section>
 
 <!-- ================= PLATE 02 ================= -->
-<section class="plate" id="p2">
+<section class="plate rv" id="p2">
   <p class="pnum"><b>Plate 02</b> Reel History <i></i></p>
   <h2>A router that exists because the model failed</h2>
   <p class="kind">Team project &middot; PyTorch, GRU4Rec, SBERT, LLaRA, ONNX, MovieLens-32M</p>
@@ -345,7 +381,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 </section>
 
 <!-- ================= PLATE 03 ================= -->
-<section class="plate" id="p3">
+<section class="plate rv" id="p3">
   <p class="pnum"><b>Plate 03</b> 1Point5 Vanguard <i></i></p>
   <h2>Two retrievers disagree, and that is useful</h2>
   <p class="kind">Deployed on Slack and Signal &middot; Python, FAISS, BM25, FastMCP, Power BI</p>
@@ -385,7 +421,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 </section>
 
 <!-- ================= PLATE 04 ================= -->
-<section class="plate" id="p4">
+<section class="plate rv" id="p4">
   <p class="pnum"><b>Plate 04</b> GenreBPR <i></i></p>
   <h2>One protocol, four models</h2>
   <p class="kind">Coursework research &middot; PyTorch, MovieLens-1M</p>
@@ -427,7 +463,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
-<section class="band" id="exp">
+<section class="band rv" id="exp">
   <h2>Where the discipline came from</h2>
   <div class="job">
     <p class="when">Dec 2024 &ndash; Aug 2025<br>Hyderabad, India</p>
@@ -445,7 +481,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
   </div>
 </section>
 
-<section class="band" id="kit">
+<section class="band rv" id="kit">
   <h2>Kit</h2>
   <dl class="kit">
     <div><dt>Languages</dt><dd>Python (advanced), SQL, JavaScript, Bash</dd></div>
@@ -458,7 +494,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 </section>
 
 <!-- ================= CONTACT ================= -->
-<section class="band end" id="contact">
+<section class="band end rv" id="contact">
   <h2>Talk to me about the parts that went wrong</h2>
   <p>I am looking for a six-month end-of-studies internship from January 2027, on site in the Paris
   region or remote. I am glad to walk through any of the work above in detail, including the failures
@@ -476,6 +512,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 </main>
 </div>
 
+<script src="three.min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -533,6 +570,151 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
     bOff.addEventListener('click',function(){routerOn=false;bOff.setAttribute('aria-pressed','true');bOn.setAttribute('aria-pressed','false');paint();});
     paint();
   }
+
+  /* ---- hero: 3D embedding neighbourhood ---- */
+  (function embedding(){
+    var cv=$('gl'); if(!cv) return;
+    function fail(){ cv.style.display='none'; var nw=$('noweb'); if(nw) nw.style.display='flex'; }
+    if(typeof THREE==='undefined'){ fail(); return; }
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var renderer;
+    try{ renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false}); }catch(err){ fail(); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.setClearColor(0x0A0F1E,1);
+
+    var scene=new THREE.Scene();
+    scene.fog=new THREE.Fog(0x0A0F1E,8.5,24);
+    var camera=new THREE.PerspectiveCamera(44,1,0.1,100);
+    camera.position.set(0,0,12.2);
+    var world=new THREE.Group(); scene.add(world);
+
+    /* soft round sprite, drawn once: no external image */
+    function sprite(){
+      var c=document.createElement('canvas'); c.width=c.height=64;
+      var g=c.getContext('2d'), r=g.createRadialGradient(32,32,0,32,32,32);
+      r.addColorStop(0,'rgba(255,255,255,1)'); r.addColorStop(.22,'rgba(255,255,255,.85)');
+      r.addColorStop(.5,'rgba(255,255,255,.22)'); r.addColorStop(1,'rgba(255,255,255,0)');
+      g.fillStyle=r; g.fillRect(0,0,64,64);
+      var t=new THREE.CanvasTexture(c); return t;
+    }
+    var dot=sprite();
+
+    /* clustered points: an illustrative embedding neighbourhood */
+    var CLUSTERS=10, PER=220, N=CLUSTERS*PER, i, c;
+    var pos=new Float32Array(N*3), col=new Float32Array(N*3), centres=[];
+    for(c=0;c<CLUSTERS;c++){
+      var th=Math.acos(2*((c+.5)/CLUSTERS)-1), ph=c*2.399963, r=3.9+Math.random()*1.5;
+      centres.push([r*Math.sin(th)*Math.cos(ph), r*Math.sin(th)*Math.sin(ph)*.8, r*Math.cos(th)]);
+    }
+    function gauss(){ return (Math.random()+Math.random()+Math.random()-1.5)*1.15; }
+    for(i=0;i<N;i++){
+      c=Math.floor(i/PER);
+      pos[i*3]=centres[c][0]+gauss(); pos[i*3+1]=centres[c][1]+gauss(); pos[i*3+2]=centres[c][2]+gauss();
+    }
+    var geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+    var mat=new THREE.PointsMaterial({size:.2,map:dot,vertexColors:true,transparent:true,depthWrite:false,
+      blending:THREE.AdditiveBlending,sizeAttenuation:true,fog:true});
+    world.add(new THREE.Points(geo,mat));
+
+    /* neighbour highlights drawn as a second, larger layer */
+    var K=14;
+    var nGeo=new THREE.BufferGeometry(), nPos=new Float32Array(K*3);
+    nGeo.setAttribute('position',new THREE.BufferAttribute(nPos,3));
+    var nMat=new THREE.PointsMaterial({size:.5,map:dot,color:0x9DB0FF,transparent:true,depthWrite:false,
+      blending:THREE.AdditiveBlending,sizeAttenuation:true,opacity:0});
+    world.add(new THREE.Points(nGeo,nMat));
+
+    var lGeo=new THREE.BufferGeometry(), lPos=new Float32Array(K*6);
+    lGeo.setAttribute('position',new THREE.BufferAttribute(lPos,3));
+    var lMat=new THREE.LineBasicMaterial({color:0x8FA6FF,transparent:true,opacity:0,
+      blending:THREE.AdditiveBlending,depthWrite:false});
+    world.add(new THREE.LineSegments(lGeo,lMat));
+
+    var qGeo=new THREE.BufferGeometry();
+    qGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(3),3));
+    var qMat=new THREE.PointsMaterial({size:1.05,map:dot,color:0xFFFFFF,transparent:true,depthWrite:false,
+      blending:THREE.AdditiveBlending,sizeAttenuation:true,opacity:0});
+    world.add(new THREE.Points(qGeo,qMat));
+
+    var base=new THREE.Color(0x4C5A85);
+    for(i=0;i<N;i++){
+      var f=.55+Math.random()*.45;
+      col[i*3]=base.r*f; col[i*3+1]=base.g*f; col[i*3+2]=base.b*f;
+    }
+    geo.attributes.color.needsUpdate=true;
+
+    var hudN=$('hud-n'), hudK=$('hud-k'), hudQ=$('hud-q');
+    if(hudN) hudN.textContent=N.toLocaleString('en-GB');
+    if(hudK) hudK.textContent=K;
+
+    var born=0;
+    function pickQuery(now){
+      var q=Math.floor(Math.random()*N), qx=pos[q*3],qy=pos[q*3+1],qz=pos[q*3+2], d=[], j;
+      for(j=0;j<N;j++){ if(j===q) continue;
+        var dx=pos[j*3]-qx,dy=pos[j*3+1]-qy,dz=pos[j*3+2]-qz; d.push([dx*dx+dy*dy+dz*dz,j]); }
+      d.sort(function(a,b){return a[0]-b[0];});
+      var qa=qGeo.attributes.position.array; qa[0]=qx; qa[1]=qy; qa[2]=qz; qGeo.attributes.position.needsUpdate=true;
+      for(j=0;j<K;j++){
+        var t=d[j][1];
+        nPos[j*3]=pos[t*3]; nPos[j*3+1]=pos[t*3+1]; nPos[j*3+2]=pos[t*3+2];
+        lPos[j*6]=qx; lPos[j*6+1]=qy; lPos[j*6+2]=qz;
+        lPos[j*6+3]=pos[t*3]; lPos[j*6+4]=pos[t*3+1]; lPos[j*6+5]=pos[t*3+2];
+      }
+      nGeo.attributes.position.needsUpdate=true; lGeo.attributes.position.needsUpdate=true;
+      if(hudQ) hudQ.textContent='#'+String(q).padStart(4,'0');
+      born=now||0;
+    }
+
+    /* drag to rotate, gentle drift otherwise */
+    var tx=.5,ty=-.16,cx=.5,cy=-.16,drag=false,lx=0,ly=0;
+    cv.style.cursor='grab';
+    cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;cv.style.cursor='grabbing';try{cv.setPointerCapture(e.pointerId);}catch(x){}});
+    function up(){drag=false;cv.style.cursor='grab';}
+    cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+    cv.addEventListener('pointermove',function(e){ if(!drag) return;
+      tx+=(e.clientX-lx)*.0062; ty=Math.max(-.9,Math.min(.9,ty+(e.clientY-ly)*.005)); lx=e.clientX; ly=e.clientY; });
+
+    function size(){
+      var w=cv.clientWidth||760, hh=cv.clientHeight||470;
+      renderer.setSize(w,hh,false); camera.aspect=w/hh; camera.updateProjectionMatrix();
+      world.position.x = (w/hh>1.25) ? 3.1 : 0.2;   /* sit the cloud to the right of the text on wide screens */
+      world.position.y = (w/hh>1.25) ? 0 : 1.2;
+    }
+    window.addEventListener('resize',size);
+
+    var visible=true, last=0;
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:.01}).observe(cv);
+    }
+    function frame(now){
+      requestAnimationFrame(frame);
+      if(!visible) return;
+      if(!reduce && !drag) tx+=.0016;
+      cx+=(tx-cx)*.065; cy+=(ty-cy)*.065;
+      world.rotation.y=cx; world.rotation.x=cy;
+      if(!reduce && now-last>3400){ last=now; pickQuery(now); }
+      var age=Math.min(1,(now-born)/650);                       /* ease the highlight in */
+      var pulse=reduce?1:(1+Math.sin(now*.004)*.14);
+      nMat.opacity=.95*age; lMat.opacity=.55*age;
+      qMat.opacity=age; qMat.size=1.05*pulse;
+      renderer.render(scene,camera);
+    }
+    size(); pickQuery(0); born=-1000; requestAnimationFrame(frame);
+  })();
+
+  /* ---- reveal on scroll ---- */
+  (function(){
+    var rv=document.querySelectorAll('.rv');
+    if(!('IntersectionObserver' in window) || !rv.length) return;   /* no observer: content simply stays visible */
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.04});
+    Array.prototype.forEach.call(rv,function(e){io.observe(e);});
+    document.documentElement.classList.add('js');                    /* only now opt in to the hidden start state */
+    setTimeout(function(){ Array.prototype.forEach.call(rv,function(e){e.classList.add('in');}); }, 4000); /* safety net */
+  })();
 
   /* ---- rail scroll-spy ---- */
   var links={}, rail=document.querySelectorAll('.rail a');
