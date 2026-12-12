@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganesh Reddy Chaduvu</title>
+<meta name="description" content="Ganesh Reddy Chaduvu - MSc Artificial Intelligence Systems, EPITA Paris. Evaluation, retrieval and recommender systems. Seeking a six-month end-of-studies internship from January 2027.">
+<meta name="author" content="Ganesh Reddy Chaduvu">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Ganesh Reddy Chaduvu - machine learning portfolio">
+<meta property="og:description" content="I measure machine-learning systems before I try to improve them. Four projects in evaluation, retrieval and recommender systems, each with the mechanism drawn and the limits stated.">
+<meta property="og:url" content="https://ganeshbytes.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://ganeshbytes.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EDEEE8'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' text-anchor='middle' fill='%231F3BA6'%3EG%3C/text%3E%3C/svg%3E">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* engineering logbook: pale graph paper, ink text, one pen-blue reserved for measured values only */
+  --paper:#EDEEE8;
+  --plate:#F7F8F4;
+  --ink:#15181B;
+  --muted:#5B6168;
+  --rule:#D2D4CB;
+  --grid:#DADCD3;
+  --signal:#1F3BA6;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1316; --plate:#161B20; --ink:#E6E8E3; --muted:#949BA3;
+    --rule:#272D34; --grid:#1A2026; --signal:#93A8FF; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1316; --plate:#161B20; --ink:#E6E8E3; --muted:#949BA3;
+  --rule:#272D34; --grid:#1A2026; --signal:#93A8FF; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink); font-family:var(--body); font-size:16.5px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 90px}
+h1,h2,h3{margin:0;text-wrap:balance}
+a{color:var(--signal);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.val{font-family:var(--mono);color:var(--signal);font-variant-numeric:tabular-nums;font-weight:500}
+
+/* ============ hero ============ */
+header{padding:64px 0 0}
+.stamp{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.9rem,9vw,5rem);line-height:.95;letter-spacing:-.01em;margin-top:14px}
+.sub{font-family:var(--display);font-style:italic;font-size:clamp(1.15rem,3.2vw,1.6rem);color:var(--muted);margin-top:12px;line-height:1.3}
+.hr{height:1px;background:var(--rule);margin:34px 0;transform-origin:left;animation:draw .9s cubic-bezier(.2,.7,.3,1) backwards}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.finding{display:grid;grid-template-columns:auto 1fr;gap:0 26px;align-items:start}
+.bignum{font-family:var(--mono);font-weight:500;font-size:clamp(3.4rem,13vw,6.4rem);line-height:.86;color:var(--signal);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.finding p{margin:0;max-width:44ch;font-size:1.06rem}
+.finding .tiny{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+
+/* ============ facts strip ============ */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:22px;margin-top:38px;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:20px 0}
+.facts dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:6px 0 0;font-size:.95rem}
+
+/* ============ plates ============ */
+.plate{margin-top:66px}
+.pnum{display:flex;align-items:baseline;gap:14px;font-family:var(--mono);font-size:.72rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pnum b{color:var(--signal);font-weight:500}
+.pnum::after{content:"";flex:1;height:1px;background:var(--rule)}
+.plate h2{font-family:var(--display);font-weight:400;font-size:clamp(1.85rem,4.6vw,2.6rem);line-height:1.08;margin-top:12px}
+.kind{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:8px}
+.plate p{margin:16px 0 0;max-width:68ch}
+
+figure{margin:30px 0 0;background:var(--plate);border:1px solid var(--rule);padding:22px 20px 16px}
+figure svg{display:block;width:100%;max-width:100%;height:auto;color:var(--ink)}
+.sg-s{stroke:var(--signal);fill:none}
+.sg-f{fill:var(--signal)}
+.sg-t{fill:var(--signal)}
+figcaption{margin-top:14px;font-size:.88rem;color:var(--muted);max-width:70ch}
+
+.did{margin-top:26px}
+.did h3{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.did ul{margin:11px 0 0;padding:0;list-style:none}
+.did li{position:relative;padding-left:20px;margin:9px 0;max-width:68ch}
+.did li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:var(--signal)}
+
+.limits{margin-top:26px;border-left:1px solid var(--signal);padding:1px 0 1px 16px}
+.limits h3{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);font-weight:500}
+.limits p{margin-top:6px;font-size:.93rem;color:var(--muted)}
+
+/* ============ experience + skills ============ */
+.band{margin-top:76px;border-top:1px solid var(--rule);padding-top:30px}
+.band h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,4vw,2.2rem)}
+.job{display:grid;grid-template-columns:150px 1fr;gap:6px 30px;margin-top:22px}
+.job .when{font-family:var(--mono);font-size:.76rem;color:var(--muted);line-height:1.5}
+.job h3{font-size:1.04rem;font-weight:600}
+.job p{margin:9px 0 0;max-width:62ch}
+@media (max-width:620px){.job{grid-template-columns:1fr}}
+
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:20px 28px;margin-top:24px}
+.kit dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--signal)}
+.kit dd{margin:7px 0 0;font-size:.93rem;color:var(--muted);line-height:1.55}
+
+/* ============ contact ============ */
+.end{margin-top:76px;border-top:1px solid var(--rule);padding-top:30px}
+.end h2{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,5vw,2.6rem)}
+.end p{max-width:62ch}
+.mail{display:inline-block;margin-top:18px;font-family:var(--mono);font-size:.95rem;
+  border-bottom:1px solid var(--signal);text-decoration:none;padding-bottom:3px}
+footer{margin-top:40px;font-family:var(--mono);font-size:.74rem;color:var(--muted);line-height:1.8}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="stamp">Logbook &middot; MSc Artificial Intelligence Systems, EPITA Paris</p>
+  <h1>Ganesh Reddy<br>Chaduvu</h1>
+  <p class="sub">I measure machine-learning systems before I try to improve them.</p>
+
+  <div class="hr"></div>
+
+  <div class="finding">
+    <div class="bignum">87%</div>
+    <div>
+      <p class="tiny">The number that changed how I work</p>
+      <p>Share of end-to-end errors that came from <em>retrieval</em>, not generation, on a
+      question-answering pipeline I had spent weeks tuning the prompts for. I built the harness to
+      settle an argument with myself, and it told me every hour of that work had been aimed at the
+      wrong component.</p>
+    </div>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Seeking</dt><dd>6-month end-of-studies internship</dd></div>
+    <div><dt>From</dt><dd>January 2027</dd></div>
+    <div><dt>Based</dt><dd>Villejuif, Paris &middot; open to remote</dd></div>
+    <div><dt>Agreement</dt><dd>EPITA convention de stage</dd></div>
+  </dl>
+</header>
+
+<!-- ================= PLATE 01 ================= -->
+<section class="plate">
+  <p class="pnum"><b>Plate 01</b> FinanceBench retrieval pipeline</p>
+  <h2>Measuring the whole chain, not the last link</h2>
+  <p class="kind">Graded research project &middot; Python, BM25, dense retrieval, SEC filings</p>
+
+  <p>A question-answering pipeline over SEC filings: collection, PDF parsing, configurable chunking,
+  three interchangeable retrieval modes, generation. Judging it on final-answer accuracy alone tells
+  you that something is wrong and nothing about where. So I instrumented every stage and attributed
+  each end-to-end failure to the stage that caused it.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 250" role="img" aria-label="Pipeline of five stages with an evaluation harness spanning all of them; 87 percent of end-to-end errors attributed to the retrieve stage and 13 percent to generate.">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <!-- harness bracket -->
+      <path d="M24,44 L24,30 L736,30 L736,44" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+      <text x="380" y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor" opacity=".7">evaluation harness spans every stage</text>
+
+      <!-- stages -->
+      <g font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="currentColor">
+        <rect x="24"  y="62" width="118" height="50" fill="none" stroke="currentColor" stroke-width="1"/>
+        <text x="83"  y="92" text-anchor="middle">parse PDF</text>
+        <rect x="178" y="62" width="118" height="50" fill="none" stroke="currentColor" stroke-width="1"/>
+        <text x="237" y="92" text-anchor="middle">chunk</text>
+        <rect x="332" y="62" width="118" height="50" fill="none" class="sg-s" stroke-width="2"/>
+        <text x="391" y="92" text-anchor="middle">retrieve</text>
+        <rect x="486" y="62" width="118" height="50" fill="none" stroke="currentColor" stroke-width="1"/>
+        <text x="545" y="92" text-anchor="middle">generate</text>
+        <rect x="640" y="62" width="96"  height="50" fill="none" stroke="currentColor" stroke-width="1"/>
+        <text x="688" y="92" text-anchor="middle">answer</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1" marker-end="url(#ar)">
+        <line x1="142" y1="87" x2="172" y2="87"/>
+        <line x1="296" y1="87" x2="326" y2="87"/>
+        <line x1="450" y1="87" x2="480" y2="87"/>
+        <line x1="604" y1="87" x2="634" y2="87"/>
+      </g>
+
+      <!-- error mass -->
+      <line x1="391" y1="112" x2="391" y2="150" class="sg-s" stroke-width="1"/>
+      <rect x="306" y="150" width="170" height="40" class="sg-f" opacity=".14"/>
+      <text x="391" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="19" class="sg-t" font-weight="500">87%</text>
+      <line x1="545" y1="112" x2="545" y2="150" stroke="currentColor" stroke-width="1" opacity=".5"/>
+      <rect x="520" y="150" width="50" height="40" fill="currentColor" opacity=".08"/>
+      <text x="545" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" fill="currentColor" opacity=".75">13%</text>
+      <text x="391" y="214" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="currentColor" opacity=".7">share of end-to-end errors attributed to each stage</text>
+    </svg>
+    <figcaption>Attribution, not an aggregate score. Scoring only the final answer would have left the
+    error mass invisible and the prompt work looking reasonable.</figcaption>
+  </figure>
+
+  <div class="did">
+    <h3>What I built</h3>
+    <ul>
+      <li>The full pipeline and the evaluation harness across it, end to end.</li>
+      <li>A controlled ablation: BM25 beat dense retrieval on exact financial text, and larger chunks
+      raised recall at the cost of context precision.</li>
+      <li>The attribution method that produced the <span class="val">87%</span> figure.</li>
+    </ul>
+  </div>
+  <div class="limits">
+    <h3>Limits</h3>
+    <p>One dataset, one domain. This is a measurement of this pipeline on these filings, not a general
+    claim about retrieval-augmented systems.</p>
+  </div>
+</section>
+
+<!-- ================= PLATE 02 ================= -->
+<section class="plate">
+  <p class="pnum"><b>Plate 02</b> Reel History</p>
+  <h2>A router that exists because the model failed</h2>
+  <p class="kind">Team project &middot; PyTorch, GRU4Rec, SBERT, LLaRA, ONNX, MovieLens-32M</p>
+
+  <p>A recommender that reads a person's own viewing export and returns ranked films, each with a
+  reason attached. The catalogue is roughly <span class="val">87,000</span> films. The first version
+  ranked well for people with long histories and fell apart on the obscure tail, where co-watch data
+  is thin and the similar-films scorer returned near-random neighbours. The fix was not a better
+  sequence model; it was admitting the sequence model had nothing to say about most of the catalogue.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 290" role="img" aria-label="Viewing history enters a gate that tests how much interaction signal exists; rich histories go to a GRU4Rec sequential path, sparse tail items go to an SBERT and LLaRA content path; both paths pass through isotonic calibration before the ranked feed.">
+      <defs>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="currentColor">
+        <rect x="18" y="118" width="126" height="52" fill="none" stroke="currentColor"/>
+        <text x="81" y="141" text-anchor="middle">viewing</text>
+        <text x="81" y="157" text-anchor="middle">history</text>
+
+        <!-- gate -->
+        <polygon points="238,144 300,106 362,144 300,182" fill="none" class="sg-s" stroke-width="2"/>
+        <text x="300" y="140" text-anchor="middle" font-size="11.5" class="sg-t">how much</text>
+        <text x="300" y="155" text-anchor="middle" font-size="11.5" class="sg-t">signal?</text>
+
+        <rect x="432" y="52" width="162" height="52" fill="none" stroke="currentColor"/>
+        <text x="513" y="75" text-anchor="middle">GRU4Rec</text>
+        <text x="513" y="91" text-anchor="middle" font-size="11.5" opacity=".75">sequential path</text>
+
+        <rect x="432" y="186" width="162" height="52" fill="none" stroke="currentColor"/>
+        <text x="513" y="209" text-anchor="middle">SBERT + LLaRA</text>
+        <text x="513" y="225" text-anchor="middle" font-size="11.5" opacity=".75">content path</text>
+
+        <rect x="636" y="118" width="108" height="52" fill="none" stroke="currentColor"/>
+        <text x="690" y="141" text-anchor="middle" font-size="11.5">calibrated</text>
+        <text x="690" y="157" text-anchor="middle" font-size="11.5">ranked feed</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1" fill="none" marker-end="url(#ar2)">
+        <line x1="144" y1="144" x2="232" y2="144"/>
+        <path d="M362,131 L400,131 L400,78 L426,78"/>
+        <path d="M362,157 L400,157 L400,212 L426,212"/>
+        <path d="M594,78 L616,78 L616,138 L630,138"/>
+        <path d="M594,212 L616,212 L616,150 L630,150"/>
+      </g>
+      <g font-family="IBM Plex Mono, monospace" font-size="11" class="sg-t" text-anchor="middle">
+        <text x="513" y="42">rich history</text>
+        <text x="513" y="258">sparse / obscure tail</text>
+      </g>
+      <text x="690" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".7">isotonic</text>
+      <text x="690" y="210" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".7">calibration</text>
+      <line x1="690" y1="170" x2="690" y2="184" stroke="currentColor" opacity=".5"/>
+    </svg>
+    <figcaption>The gate is the whole design. Removing it sends cold-tail films back through a model
+    that cannot rank them, which is exactly how the first version failed.</figcaption>
+  </figure>
+
+  <div class="did">
+    <h3>What I built &mdash; my part of a team project</h3>
+    <ul>
+      <li>The GRU4Rec sequential recommender, exported to ONNX with a top-K parity check so the served
+      model provably ranks the same as the trained one.</li>
+      <li>Tag-enriched SBERT content embeddings and LLaRA co-watch representations, scaled from
+      MovieLens-1M up to MovieLens-32M.</li>
+      <li>The signal-strength router above, written after diagnosing the cold-tail failure.</li>
+      <li>Isotonic calibration, so a displayed confidence corresponds to a real probability rather
+      than a raw score, plus per-film evidence on every recommendation.</li>
+    </ul>
+  </div>
+  <div class="limits">
+    <h3>Scope</h3>
+    <p>My teammate built the frontend, container hardening, upload security and accessibility. The
+    repository records <span class="val">13</span> commits under my name, 19 June to 7 July 2026, all
+    on the recommender and its serving path. I am describing only that.</p>
+  </div>
+</section>
+
+<!-- ================= PLATE 03 ================= -->
+<section class="plate">
+  <p class="pnum"><b>Plate 03</b> 1Point5 Vanguard</p>
+  <h2>Two retrievers disagree, and that is useful</h2>
+  <p class="kind">Deployed on Slack and Signal &middot; Python, FAISS, BM25, FastMCP, Power BI</p>
+
+  <p>A multi-agent assistant that real people use rather than one that was demonstrated once. Dense
+  retrieval finds things that mean the same; lexical retrieval finds things that say the same. On
+  technical documents you need both, so neither one chooses alone.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 236" role="img" aria-label="A query fans out to FAISS dense retrieval and BM25 lexical retrieval in parallel, their rankings are fused by Reciprocal Rank Fusion, and the agent acts through tools exposed over typed MCP schemas.">
+      <defs>
+        <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="currentColor">
+        <rect x="16" y="90" width="100" height="50" fill="none" stroke="currentColor"/>
+        <text x="66" y="120" text-anchor="middle">query</text>
+
+        <rect x="180" y="34" width="150" height="48" fill="none" stroke="currentColor"/>
+        <text x="255" y="55" text-anchor="middle">FAISS</text>
+        <text x="255" y="71" text-anchor="middle" font-size="11.5" opacity=".75">dense &middot; meaning</text>
+
+        <rect x="180" y="148" width="150" height="48" fill="none" stroke="currentColor"/>
+        <text x="255" y="169" text-anchor="middle">BM25</text>
+        <text x="255" y="185" text-anchor="middle" font-size="11.5" opacity=".75">lexical &middot; exact terms</text>
+
+        <rect x="386" y="90" width="118" height="50" fill="none" class="sg-s" stroke-width="2"/>
+        <text x="445" y="112" text-anchor="middle" class="sg-t">RRF</text>
+        <text x="445" y="128" text-anchor="middle" font-size="11" class="sg-t">rank fusion</text>
+
+        <rect x="556" y="90" width="92" height="50" fill="none" stroke="currentColor"/>
+        <text x="602" y="120" text-anchor="middle">agent</text>
+
+        <rect x="556" y="8" width="188" height="48" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+        <text x="650" y="29" text-anchor="middle" font-size="11.5">tools over typed</text>
+        <text x="650" y="45" text-anchor="middle" font-size="11.5">MCP schemas</text>
+
+        <rect x="556" y="174" width="188" height="48" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+        <text x="650" y="195" text-anchor="middle" font-size="11.5">Power BI via MSAL</text>
+        <text x="650" y="211" text-anchor="middle" font-size="11.5" opacity=".75">live dashboards</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1" fill="none" marker-end="url(#ar3)">
+        <path d="M116,105 L150,105 L150,58 L174,58"/>
+        <path d="M116,125 L150,125 L150,172 L174,172"/>
+        <path d="M330,58 L358,58 L358,108 L380,108"/>
+        <path d="M330,172 L358,172 L358,122 L380,122"/>
+        <line x1="504" y1="115" x2="550" y2="115"/>
+        <path d="M602,90 L602,62"/>
+        <path d="M602,140 L602,168"/>
+      </g>
+      <text x="445" y="162" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor" opacity=".7">measurably better than either retriever alone</text>
+    </svg>
+    <figcaption>Tools sit behind typed schemas rather than prompt descriptions. That makes them
+    reusable by any MCP client, far harder to subvert with text hidden in a retrieved document, and it
+    turns every call into a structured record instead of a sentence a model produced.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= PLATE 04 ================= -->
+<section class="plate">
+  <p class="pnum"><b>Plate 04</b> GenreBPR</p>
+  <h2>One protocol, four models</h2>
+  <p class="kind">Coursework research &middot; PyTorch, MovieLens-1M</p>
+
+  <p>I designed and trained a genre-aware pairwise-ranking model and compared it with three standard
+  sequential baselines. The contribution is less the model than the discipline around it: published
+  numbers for these architectures come from different splits and different preprocessing, so they are
+  not comparable. I put all four through one pipeline.</p>
+
+  <figure>
+    <svg viewBox="0 0 760 190" role="img" aria-label="GenreBPR, SASRec, BERT4Rec and GRU4Rec all feed into a single shared evaluation protocol using leave-one-out splitting, stratification and one preprocessing pipeline.">
+      <defs>
+        <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g font-family="IBM Plex Sans, sans-serif" font-size="12.5" fill="currentColor">
+        <rect x="16" y="14"  width="150" height="34" fill="none" class="sg-s" stroke-width="2"/>
+        <text x="91" y="36" text-anchor="middle" class="sg-t">GenreBPR</text>
+        <rect x="16" y="60"  width="150" height="34" fill="none" stroke="currentColor"/>
+        <text x="91" y="82" text-anchor="middle">SASRec</text>
+        <rect x="16" y="106" width="150" height="34" fill="none" stroke="currentColor"/>
+        <text x="91" y="128" text-anchor="middle">BERT4Rec</text>
+        <rect x="16" y="152" width="150" height="34" fill="none" stroke="currentColor"/>
+        <text x="91" y="174" text-anchor="middle">GRU4Rec</text>
+
+        <rect x="386" y="56" width="214" height="88" fill="none" stroke="currentColor"/>
+        <text x="493" y="82"  text-anchor="middle" font-size="12">one shared protocol</text>
+        <text x="493" y="103" text-anchor="middle" font-size="11.5" opacity=".75">leave-one-out splitting</text>
+        <text x="493" y="120" text-anchor="middle" font-size="11.5" opacity=".75">stratification</text>
+        <text x="493" y="137" text-anchor="middle" font-size="11.5" opacity=".75">one preprocessing pipeline</text>
+
+        <text x="668" y="96"  text-anchor="middle" font-size="12">comparable</text>
+        <text x="668" y="113" text-anchor="middle" font-size="12">ranking</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1" fill="none" marker-end="url(#ar4)">
+        <path d="M166,31  L270,31  L270,88 L380,88"/>
+        <path d="M166,77  L290,77  L290,96 L380,96"/>
+        <path d="M166,123 L290,123 L290,106 L380,106"/>
+        <path d="M166,169 L270,169 L270,114 L380,114"/>
+        <line x1="600" y1="100" x2="628" y2="100"/>
+      </g>
+    </svg>
+    <figcaption>The design I was testing is marked in blue. Routing all four through the same
+    splitting and preprocessing is what makes the comparison mean anything.</figcaption>
+  </figure>
+
+  <div class="limits">
+    <h3>Limits</h3>
+    <p>Offline evaluation only, on a single dataset. The result points to a direction; it is not a
+    transferable effect size, and the report says so.</p>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="band">
+  <h2>Where the discipline came from</h2>
+  <div class="job">
+    <p class="when">Dec 2024 &ndash; Aug 2025<br>Hyderabad, India</p>
+    <div>
+      <h3>Technical Trainee, Serialization &mdash; Granules India Limited</h3>
+      <p>Pharmaceutical traceability on packaging lines: commissioning unique identifiers at unit,
+      bundle and case level and maintaining the parent&ndash;child hierarchy between them. Serial
+      number lifecycle work, including reconciliation of commissioned and rejected codes.
+      Vision-system verification of printed 2D DataMatrix codes, with read failures analysed alongside
+      packaging and quality assurance. GMP batch documentation written to survive internal and
+      regulatory audit.</p>
+      <p>Not machine-learning experience. It is where I learned that a figure is worth nothing until
+      its lineage can be shown to someone who did not produce it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Kit</h2>
+  <dl class="kit">
+    <div><dt>Languages</dt><dd>Python (advanced), SQL, JavaScript, Bash</dd></div>
+    <div><dt>ML &amp; deep learning</dt><dd>PyTorch, scikit-learn, LightGBM, MLflow, SHAP, error analysis</dd></div>
+    <div><dt>Retrieval &amp; NLP</dt><dd>RAG architectures, FAISS, BM25, hybrid search with RRF, chunking strategies, embeddings, locally served LLMs</dd></div>
+    <div><dt>Recommendation</dt><dd>GRU4Rec, SASRec, BERT4Rec, two-tower models, matrix factorisation, leave-one-out evaluation, isotonic calibration</dd></div>
+    <div><dt>Serving</dt><dd>FastAPI, Django, Streamlit, REST APIs, ONNX, FastMCP, Docker</dd></div>
+    <div><dt>Data</dt><dd>pandas, NumPy, AWS SageMaker, Snowflake, Power BI</dd></div>
+  </dl>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="end">
+  <h2>Talk to me about the parts that went wrong</h2>
+  <p>I am looking for a six-month end-of-studies internship from January 2027, on site in the Paris
+  region or remote. I am happy to walk through any of the work above in detail, including the failures
+  that produced the designs. The Reel History code is in a private repository and I can go through it
+  directly.</p>
+  <a class="mail" href="mailto:ganeshreddygr4@gmail.com">ganeshreddygr4@gmail.com</a>
+  <footer>
+    <a href="https://www.linkedin.com/in/ganesh-reddy-chaduvu">linkedin.com/in/ganesh-reddy-chaduvu</a><br>
+    MSc Artificial Intelligence Systems, EPITA Paris &middot; B.E. Computer Science &amp; Engineering,
+    Ellenki College of Engineering &amp; Technology, Hyderabad
+  </footer>
+</section>
+
+</div>
+</body>
+</html>
