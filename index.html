@@ -42,6 +42,8 @@ body{
     radial-gradient(118% 76% at 80% 2%, rgba(7,11,22,0) 0%, rgba(7,11,22,.30) 36%, rgba(7,11,22,.72) 100%),
     linear-gradient(180deg, rgba(7,11,22,.10) 0%, rgba(7,11,22,.56) 46%, rgba(7,11,22,.80) 100%)}
 @media (max-width:640px){#veil{background:linear-gradient(180deg, rgba(7,11,22,.32) 0%, rgba(7,11,22,.74) 44%, rgba(7,11,22,.9) 100%)}}
+#scrollbar{position:fixed;left:0;top:0;width:2px;height:0;z-index:4;pointer-events:none;
+  background:linear-gradient(var(--signal),rgba(157,176,255,.15));box-shadow:0 0 12px rgba(157,176,255,.55)}
 h1,h2,h3,h4{margin:0;text-wrap:balance}
 p{margin:0}
 a{color:var(--signal);text-underline-offset:3px;text-decoration-thickness:1px}
@@ -173,6 +175,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
 <body class="boot">
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="veil" aria-hidden="true"></div>
+<div id="scrollbar" aria-hidden="true"></div>
 <div class="hud" aria-hidden="true"><span>points <b id="hud-n">0</b></span><span>k-NN <b id="hud-k">0</b></span><span>query <b id="hud-q">#0000</b></span></div>
 <div class="shell">
 
@@ -605,6 +608,14 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
     var mat=new THREE.PointsMaterial({size:.17,map:dot,vertexColors:true,transparent:true,depthWrite:false,
       blending:THREE.AdditiveBlending,sizeAttenuation:true,fog:true,opacity:.85});
     world.add(new THREE.Points(geo,mat));
+    /* far parallax star layer (own group, so it drifts against the near cloud) */
+    var SN=small?500:900, sPos=new Float32Array(SN*3);
+    for(i=0;i<SN;i++){ var R=24+Math.random()*26, u=Math.random()*2-1, a2=Math.random()*6.283, s2=Math.sqrt(1-u*u);
+      sPos[i*3]=R*s2*Math.cos(a2); sPos[i*3+1]=R*s2*Math.sin(a2)*.7; sPos[i*3+2]=R*u; }
+    var sGeo=new THREE.BufferGeometry(); sGeo.setAttribute('position',new THREE.BufferAttribute(sPos,3));
+    var sMat=new THREE.PointsMaterial({size:.13,map:dot,color:0x3A4668,transparent:true,opacity:.6,
+      depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true,fog:false});
+    var stars=new THREE.Points(sGeo,sMat); scene.add(stars);
 
     /* query highlight layers */
     var K=14;
@@ -665,9 +676,14 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
     var ptrx=0, ptry=0, tx=.35, ty=-.12, cx=.35, cy=-.12, sp=0, ss=0;
     window.addEventListener('pointermove',function(e){
       ptrx=(e.clientX/window.innerWidth-.5)*.5; ptry=(e.clientY/window.innerHeight-.5)*.32; });
+    var lastY=window.pageYOffset||0, kick=0;
     window.addEventListener('scroll',function(){
-      var hh=document.documentElement.scrollHeight-window.innerHeight;
-      sp=hh>0?Math.min(1,Math.max(0,window.pageYOffset/hh)):0; },{passive:true});
+      var y=window.pageYOffset||0, hh=document.documentElement.scrollHeight-window.innerHeight;
+      sp=hh>0?Math.min(1,Math.max(0,y/hh)):0;
+      if(!reduce) kick=Math.min(kick+Math.abs(y-lastY)*0.6,260);
+      lastY=y;
+      var sb=document.getElementById('scrollbar'); if(sb) sb.style.height=(sp*100).toFixed(2)+'vh';
+    },{passive:true});
 
     function size(){
       var w=window.innerWidth, hh=window.innerHeight;
@@ -676,7 +692,8 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
     }
     window.addEventListener('resize',size);
 
-    var last=0, ready=reduce;
+    var last=0, ready=reduce, baseSize=mat.size;
+    window.__pulse=function(){ if(ready) pickQuery(performance.now()); };
     function frame(now){
       requestAnimationFrame(frame);
       if(document.hidden) return;
@@ -693,9 +710,14 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
       world.rotation.y=cx; world.rotation.x=cy;
       ss+=(sp-ss)*0.06;
       if(!reduce){
+        kick*=0.90;
+        mat.size=baseSize+Math.min(kick*0.00045,0.12);
+        stars.rotation.y+=0.0004;
         var ang=ss*2.4;
-        camera.position.x=Math.sin(ang)*2.6; camera.position.z=13.6-ss*3.4; camera.position.y=ss*1.7;
-        camera.lookAt(0,0,0); scene.fog.density=0.055+ss*0.018;
+        camera.position.x=Math.sin(ang)*2.6;
+        camera.position.z=13.6-ss*3.4-Math.min(kick*0.004,1.2);
+        camera.position.y=ss*1.7;
+        camera.lookAt(0,0,0); scene.fog.density=0.055+ss*0.018+Math.min(kick*0.00006,0.02);
       }
       if(ready){
         if(!reduce && now-last>3600){ last=now; pickQuery(now); }
@@ -784,7 +806,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radiu
       entries.forEach(function(e){
         if(!e.isIntersecting) return;
         Array.prototype.forEach.call(rail,function(a){a.classList.remove('on');});
-        var l=links[e.target.id]; if(l) l.classList.add('on');
+        var l=links[e.target.id]; if(l){ l.classList.add('on'); if(window.__pulse) window.__pulse(); }
       });
     },{rootMargin:'-18% 0px -72% 0px'});
     targets.forEach(function(t){io.observe(t);});
